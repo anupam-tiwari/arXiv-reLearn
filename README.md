@@ -1,4 +1,4 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) and enhanced with [CopilotKit](https://docs.copilotkit.ai/) for an in-app AI assistant experience.
 
 ## Getting Started
 
@@ -19,6 +19,21 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## CopilotKit Setup
+
+1. Create a free account at [Copilot Cloud](https://cloud.copilotkit.ai/) and generate a Public API Key.
+2. Add a `.env.local` file to the project root with:
+
+   ```
+   NEXT_PUBLIC_COPILOT_CLOUD_PUBLIC_API_KEY=your_public_api_key
+   OPENAI_API_KEY=sk-...
+   TAVILY_API_KEY=tvly-...
+   ```
+
+3. Run the dev server (`npm run dev`) and open the app. A Copilot chat panel appears on the home page, already wired up to the current `paper` query parameter via `useCopilotReadable`.
+
+If the environment variable is missing, the UI will render normally without CopilotKit. Set the key and restart the dev server to enable the assistant.
 
 ## Learn More
 
